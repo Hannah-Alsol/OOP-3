@@ -1,0 +1,49 @@
+from abc import ABC, abstractmethod
+
+# Abstract class
+class Polygon(ABC):
+    def __init__(self, name):
+        self.name = name
+
+    @abstractmethod
+    def area(self):
+        pass
+
+
+# Rectangle inherits Polygon
+class Rectangle(Polygon):
+    def __init__(self, length, width):
+        super().__init__("Rectangle")   # calls parent constructor
+        self.length = length
+        self.width = width
+
+    def area(self):
+        return self.length * self.width
+
+
+# Square inherits Rectangle
+class Square(Rectangle):
+    def __init__(self, side):
+        super().__init__(side, side)   # reuse Rectangle constructor
+        self.name = "Square"
+
+
+# Triangle inherits Polygon
+class Triangle(Polygon):
+    def __init__(self, base, height):
+        super().__init__("Triangle")
+        self.base = base
+        self.height = height
+
+    def area(self):
+        return 0.5 * self.base * self.height
+
+
+# Example usage
+rect = Rectangle(10, 5)
+sq = Square(4)
+tri = Triangle(6, 3)
+
+print(f"{rect.name} Area = {rect.area()}")
+print(f"{sq.name} Area = {sq.area()}")
+print(f"{tri.name} Area = {tri.area()}")
